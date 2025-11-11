@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">TaskApp</string>
+    <string name="home_title">Task App</string>
+    <string name="create_task_tile">Create task</string>
+    <string name="update_task_tile">Update task</string>
+    <string name="create_button">Create</string>
+    <string name="update_button">Update</string>
+    <string name="delete_button">Delete</string>
+    <string name="category_delete_title">Important</string>
+    <string name="category_delete_message">By deleting a category you will delete all task with this category, are you sure?</string>
+
+</resources>
