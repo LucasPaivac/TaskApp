@@ -218,13 +218,19 @@ class MainActivity : AppCompatActivity() {
 
     private fun deleteCategory(categoryUiData: CategoryUiData){
         GlobalScope.launch(Dispatchers.IO){
-            categoryDao.delete(
-                CategoryEntity(
-                    name = categoryUiData.name,
-                    isSelected = categoryUiData.isSelected
-                )
+
+            val category = CategoryEntity(
+                name = categoryUiData.name,
+                isSelected = categoryUiData.isSelected
             )
+
+            val tasks = taskDao.getAllByCategoryName(category.name)
+            taskDao.deleteAll(tasks)
+            categoryDao.delete(category)
+
             getCategoriesFromDataBase()
+            getTasksFromDataBase()
+
         }
     }
 
@@ -255,4 +261,6 @@ class MainActivity : AppCompatActivity() {
 
         infoBottomSheet.show(supportFragmentManager, "infoBottomSheet")
     }
+
+
 }
